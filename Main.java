@@ -30,7 +30,7 @@ public final class Main {
 
             if (args.length > 0 && args[0].equalsIgnoreCase("--provision-admin")) {
                 provisionAdmin(users);
-            } else if (args.length > 0 && args[0].equalsIgnoreCase("--web")) {
+           } else if (args.length > 0 && args[0].equalsIgnoreCase("--web")) {
                 WebsiteServer site = new WebsiteServer(8080, Path.of("web"), users, sessions,
                         services, announcements, locations, feedback, timetable, ai);
                 site.start();
