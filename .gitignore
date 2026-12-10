@@ -1,0 +1,9 @@
+/data/config.txt
+/data/ai_log.txt
+/data/students.txt
+/data/timetable.txt
+/data/feedback.txt
+/data/*.tmp
+/out/
+/build/
+*.class

@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6d45b8">
+  <title>FSKTMGenie | Student Sign In</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="layout.css">
+  <link rel="stylesheet" href="resources.css">
+</head>
+<body class="app-body">
+  <main id="auth-screen" class="auth-screen">
+    <section class="auth-card" aria-labelledby="auth-title">
+      <a class="brand auth-brand" href="#login" aria-label="FSKTMGenie"><img class="um-logo" src="https://static.wixstatic.com/media/f9ff87_e19a4a435ca0421caca96b3ace52c856~mv2.png/v1/fill/w_253%2Ch_81%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/img-logo-UM.png" alt="Universiti Malaya"></a>
+      <p class="eyebrow">CAMPUS SERVICE ASSISTANT</p>
+      <h1 id="auth-title">Welcome to FSKTMGenie</h1>
+      <p class="auth-intro">Sign in to open your student dashboard. New here? Create your own project account.</p>
+      <div class="auth-tabs" role="tablist" aria-label="Account access">
+        <button class="active" type="button" data-auth-tab="login" role="tab" aria-selected="true">Log in</button>
+        <button type="button" data-auth-tab="register" role="tab" aria-selected="false">Sign up</button>
+      </div>
+      <form id="login-form" class="auth-form">
+        <fieldset class="auth-role-picker" aria-label="Choose account type">
+          <button class="active" type="button" data-login-role="STUDENT" aria-pressed="true">Student</button>
+          <button type="button" data-login-role="ADMIN" aria-pressed="false">Administrator</button>
+        </fieldset>
+        <p id="login-role-note" class="auth-role-note">Sign in with your student account.</p>
+        <label><span id="login-identifier-label">Student ID or email</span><input name="studentId" autocomplete="username" required></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+        <button class="button primary auth-submit" type="submit">Log in</button>
+        <p class="form-message" aria-live="polite"></p>
+      </form>
+            <form id="register-form" class="auth-form hidden">
+        <p class="auth-help">Enter your own details. Example email: <strong>studentid@siswa.um.edu.my</strong>. Your password must be at least 8 characters.</p>
+        <label>Student ID<input name="studentId" placeholder="Your student ID" autocomplete="username" required></label>
+        <label>Full name<input name="fullName" placeholder="Your name" autocomplete="name" required></label>
+        <label>Email<input name="email" type="email" placeholder="studentid@siswa.um.edu.my" autocomplete="email" required></label>
+        <label>Password (minimum 8 characters)<input name="password" type="password" minlength="8" autocomplete="new-password" required></label>
+        <label>Confirm password<input name="confirmPassword" type="password" placeholder="Enter the same password" autocomplete="new-password" required></label>
+        <button class="button primary auth-submit" type="submit">Create account</button>
+        <p class="form-message" aria-live="polite"></p>
+      </form>
+      <p class="auth-error" id="connection-message" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <div id="app-shell" class="app-shell hidden">
+    <header class="topbar app-topbar">
+      <a class="brand" href="#dashboard" data-route="dashboard" aria-label="FSKTMGenie dashboard"><img class="um-logo" src="https://static.wixstatic.com/media/f9ff87_e19a4a435ca0421caca96b3ace52c856~mv2.png/v1/fill/w_253%2Ch_81%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/img-logo-UM.png" alt="Universiti Malaya"></a>
+      <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <nav class="page-nav" aria-label="Student dashboard navigation">
+        <a href="#dashboard" data-route="dashboard">Dashboard</a>
+        <a href="#services" data-route="services">Campus Services</a>
+        <a href="#timetable" data-route="timetable">My Timetable</a>
+        <a href="#announcements" data-route="announcements">Announcements</a>
+        <a href="#feedback" data-route="feedback">Feedback</a>
+        <a href="#resources" data-route="resources">Resources</a>
+        <a href="#assistant" data-route="assistant">AI Assistant</a>
+      </nav>
+      <button id="logout-button" class="button secondary logout-button">Log out</button>
+    </header>
+
+    <main class="app-main">
+      <section id="page-dashboard" class="app-page student-dashboard">
+  <p class="eyebrow">YOUR SPACE</p><h1 id="welcome-title">Student dashboard</h1>
+  <p class="lead">Your weekly timetable and the latest campus announcements, together in one place.</p>
+  <div class="profile-strip" id="profile-info"></div>
+  <div class="student-dashboard-grid">
+    <section class="panel dashboard-timetable-panel">
+      <div class="dashboard-panel-heading"><div><p class="eyebrow">YOUR WEEK</p><h2>My timetable</h2><p id="dashboard-timetable-range" class="timetable-range"></p></div><a class="small-button" href="#timetable" data-route="timetable">Full timetable</a></div>
+      <div id="dashboard-timetable-preview" class="dashboard-timetable-scroll"><p class="empty-state">Loading your timetable…</p></div>
+    </section>
+    <aside class="panel dashboard-announcement-panel">
+      <div class="dashboard-panel-heading"><div><p class="eyebrow">LATEST UPDATES</p><h2>Announcements</h2></div><a class="small-button" href="#announcements" data-route="announcements">View all</a></div>
+      <div id="dashboard-announcements" class="dashboard-announcements"><p class="empty-state">Loading announcements…</p></div>
+    </aside>
+  </div>
+</section>
+
+      <section id="page-services" class="app-page hidden">
+        <div class="page-heading"><div><p class="eyebrow">CAMPUS DIRECTORY</p><h1>Campus Services</h1></div></div>
+        <p class="page-intro services-intro">Find team-verified campus service information by name or category.</p>
+        <div class="service-search-panel">
+          <form id="service-search-form" class="service-search-form">
+            <label class="service-query"><span>Search services</span><input id="service-search" name="q" type="search" placeholder="Try a service name" aria-label="Search campus services"></label>
+            <label class="service-category"><span>Category</span><select id="service-category" aria-label="Filter services"><option value="">All categories</option></select></label>
+            <button class="button primary service-search-button" type="submit">Search</button>
+          </form>
+        </div>
+        <div class="service-results-heading"><div><h2>Verified services</h2><p>Details are shown only when added by the project team.</p></div><span id="service-result-count" aria-live="polite">Loading…</span></div>
+        <div id="service-list" class="student-service-grid"></div>
+      </section>
+
+      <section id="page-service-detail" class="app-page hidden" aria-live="polite">
+        <button id="service-detail-back" class="small-button service-back-button" type="button">← Back to campus services</button>
+        <article id="service-detail-content" class="service-detail-content"></article>
+      </section>
+
+      <section id="page-timetable" class="app-page hidden">
+        <p class="eyebrow">PERSONAL PLANNER</p><h1>My Timetable</h1>
+          <article class="panel timetable-panel"><div class="panel-title"><div><p class="page-intro">Your timetable is private to your account. Classes appear in the weekly calendar by day and time.</p><p id="timetable-range" class="timetable-range"></p></div><button class="small-button" id="toggle-class-form">+ Add class</button></div>
+          <form id="class-form" class="compact-form hidden"><h3 id="class-form-title">Add a class</h3><input type="hidden" name="entryId"><label>Course name<input name="courseName" required></label><label>Course code<input name="courseCode" required></label><label>Day<select name="day" required><option value="">Choose a day</option><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option></select></label><label>Start<input name="startTime" type="time" required></label><label>End<input name="endTime" type="time" required></label><label>Venue<input name="venue" required></label><label>Lecturer (optional)<input name="lecturer"></label><div class="class-form-actions"><button class="button primary" type="submit">Save class</button><button id="cancel-class-edit" class="small-button hidden" type="button">Cancel</button></div><p class="form-message" aria-live="polite"></p></form>
+            <div id="timetable-list" class="timetable-scroll"></div>
+        </article>
+      </section>
+
+      <section id="page-announcements" class="app-page hidden">
+        <p class="eyebrow">LATEST UPDATES</p><h1>Announcements</h1>
+        <article class="panel"><div class="filter-row announcement-filters"><label>Search by title<input id="announcement-search" type="search" placeholder="Search announcements"></label><label>Category<select id="announcement-category"><option value="">All categories</option><option>Academic</option><option>Class / Course</option><option>Faculty Events</option><option>General Notice</option><option>Important Notice</option></select></label><label>Course code<input id="announcement-course" placeholder="Optional course code"></label></div><div id="announcement-list" class="list-stack"></div></article>
+      </section>
+
+      <section id="page-feedback" class="app-page hidden">
+        <p class="eyebrow">HELP IMPROVE THE PROJECT</p><h1>Feedback</h1>
+        <article class="panel"><form id="feedback-form" class="compact-form"><label>Category<select name="category" required><option value="">Choose one</option><option>Website Issue</option><option>Facility Information</option><option>Suggestion</option><option>General Feedback</option><option>Other</option></select></label><label>Subject<input name="subject" required></label><label>Message<textarea name="message" rows="5" required></textarea></label><button class="button primary" type="submit">Submit feedback</button><p class="form-message" aria-live="polite"></p></form></article>
+      </section>
+
+      <section id="page-resources" class="app-page hidden">
+        <p class="eyebrow">STUDENT LINKS</p><h1>Resources</h1>
+        <article class="panel resource-panel"><p>Resources selected by the project team.</p><a class="resource-link" href="https://umlib.um.edu.my/" target="_blank" rel="noopener noreferrer"><strong>Universiti Malaya Library</strong><span>Open the official UM Library website</span></a><figure class="resource-floorplan"><figcaption><strong>FSKTM Faculty 2D Plan</strong><span>Campus facilities plan provided by the project team.</span></figcaption><img src="assets/images/resources/fsktm-campus-facilities-2d.png" alt="Two-dimensional plan showing the overall site, Block A facilities, Block B facilities, and Wisma R and D research facilities." loading="lazy"></figure></article>
+      </section>
+
+      <section id="page-assistant" class="app-page hidden">
+        <p class="eyebrow">ASK ABOUT VERIFIED PROJECT INFORMATION</p><h1>AI Assistant</h1>
+        <article class="panel assistant-page"><p>The assistant answers from your saved timetable and verified campus services and announcements. It works locally and needs no API key; it will tell you when that information does not contain an answer.</p><button class="button primary" id="open-chat">Open assistant</button>
+          <aside id="chat-panel" class="chat-panel hidden" aria-label="AI chat assistant"><div class="chat-header"><div><strong>Genie assistant</strong><small>Campus information helper</small></div><button id="close-chat" aria-label="Close assistant">Close</button></div><div id="chat-messages" class="chat-messages" aria-live="polite"><p class="bot-message">Hi! Ask me about verified information available in FSKTMGenie.</p></div><form id="chat-form" class="chat-form"><input name="prompt" placeholder="Type your question…" aria-label="Your question" required><button aria-label="Send message">Send</button></form></aside>
+        </article>
+      </section>
+
+    </main>
+    <button id="dashboard-ai-launcher" class="chat-launcher" type="button" aria-label="Open AI Assistant" title="Ask the AI Assistant"><span aria-hidden="true">✦</span></button>  </div>
+
+  <div id="admin-shell" class="app-shell admin-shell hidden">
+    <header class="topbar app-topbar admin-topbar">
+      <a class="brand admin-brand" href="#admin-overview" data-admin-route="overview" aria-label="Admin overview"><img class="um-logo" src="https://static.wixstatic.com/media/f9ff87_e19a4a435ca0421caca96b3ace52c856~mv2.png/v1/fill/w_253%2Ch_81%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/img-logo-UM.png" alt="Universiti Malaya"><span>Admin workspace</span></a>
+      <button id="admin-menu-toggle" class="menu-toggle" aria-label="Open admin navigation" aria-expanded="false">Menu</button>
+      <nav id="admin-nav" class="admin-nav" aria-label="Administrator navigation">
+        <a href="#admin-overview" data-admin-route="overview">Overview</a>
+        <a href="#admin-services" data-admin-route="services">Campus services</a>
+        <a href="#admin-announcements" data-admin-route="announcements">Announcements</a>
+        <a href="#admin-feedback" data-admin-route="feedback">Feedback</a>
+      </nav>
+      <button id="admin-logout-button" class="button secondary logout-button">Log out</button>
+    </header>
+    <main class="app-main admin-main">
+      <section id="admin-page-overview" class="admin-page">
+        <p class="eyebrow">PROJECT TEAM</p><h1 id="admin-welcome-title">Admin dashboard</h1>
+        <p class="lead">Manage the campus information students see and review their submitted feedback.</p>
+        <div class="admin-overview-cards">
+          <a class="panel admin-action-card" href="#admin-services" data-admin-route="services"><span>01</span><h2>Manage campus services</h2><p>Add or update verified service details shown to students.</p><strong>Open services →</strong></a>
+          <a class="panel admin-action-card" href="#admin-announcements" data-admin-route="announcements"><span>02</span><h2>Publish announcements</h2><p>Post notices for students and manage existing announcements.</p><strong>Open announcements →</strong></a>
+          <a class="panel admin-action-card" href="#admin-feedback" data-admin-route="feedback"><span>03</span><h2>Review feedback</h2><p>Read feedback submitted by student accounts.</p><strong>Open feedback →</strong></a>
+        </div>
+      </section>
+
+      <section id="admin-page-services" class="admin-page hidden">
+        <p class="eyebrow">CAMPUS INFORMATION</p><h1>Manage campus services</h1>
+        <p class="page-intro">Add and maintain team-verified service information shown in the student Campus Services page. Save services one at a time; the list grows as you add records.</p>
+        <article class="panel admin-editor-panel"><h2>Add or edit a service</h2><button id="new-service-button" class="small-button" type="button">New service</button><form id="service-form" class="compact-form"><input type="hidden" name="id"><label>Name<input name="name" required></label><label>Category<input name="category" required></label><label>Description<textarea name="description" required></textarea></label><label>Block<input name="block"></label><label>Floor<input name="floor"></label><label>Hours (if verified)<input name="hours"></label><label>Operating day<input name="contact"></label><label>Upload a photo from this computer (optional)<input id="service-image-file" type="file" accept="image/png,image/jpeg,.jpg,.jpeg,image/webp"></label><label>Photo path (filled automatically)<input name="imagePath" placeholder="Choose a photo to upload or name it after the service" readonly></label><div id="service-image-preview" class="service-image-preview" aria-live="polite"></div><label>Notes<input name="notes"></label><button class="button primary">Save service</button><p class="form-message" aria-live="polite"></p></form></article>
+        <div class="service-results-heading admin-list-heading"><div><h2>Current campus services</h2><p>Use Edit or Delete to manage published records.</p></div><span id="admin-service-count" aria-live="polite">Loading…</span></div>
+        <div id="admin-service-list" class="card-grid service-grid"></div>
+      </section>
+
+      <section id="admin-page-announcements" class="admin-page hidden">
+        <p class="eyebrow">STUDENT UPDATES</p><h1>Manage announcements</h1>
+        <p class="page-intro">Publish an announcement to make it available to signed-in students.</p>
+        <article class="panel admin-editor-panel"><h2>Write an announcement</h2><form id="announcement-form" class="compact-form"><input type="hidden" name="id"><label>Title<input name="title" required></label><label>Content<textarea name="content" required></textarea></label><label>Category<input name="category" required></label><label>Course code (optional)<input name="courseCode"></label><button class="button primary">Publish announcement</button><p class="form-message" aria-live="polite"></p></form></article>
+        <div class="service-results-heading admin-list-heading"><div><h2>Published announcements</h2><p>Edit or remove a notice from the student page.</p></div><span id="admin-announcement-count" aria-live="polite">Loading…</span></div>
+        <div id="admin-announcement-list" class="list-stack admin-announcement-list"></div>
+      </section>
+
+      <section id="admin-page-feedback" class="admin-page hidden">
+        <p class="eyebrow">STUDENT VOICE</p><h1>Student feedback</h1>
+        <p class="page-intro">Review feedback submitted by all student accounts.</p>
+        <article class="panel admin-feedback-panel"><div class="panel-title"><h2>Feedback inbox</h2><button id="load-feedback" class="button primary">Load feedback</button></div><div id="admin-feedback" class="list-stack"></div></article>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
